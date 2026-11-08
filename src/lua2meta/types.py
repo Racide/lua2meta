@@ -2,13 +2,13 @@ from pathlib import Path
 from typing import NamedTuple
 
 __all__ = [
-    "DepotKeys",
-    "Manifest",
+    "AppInfo",
     "DepotInfo",
     "DepotInfos",
+    "DepotKeys",
     "DepotManifests",
     "InputContent",
-    "AppInfo",
+    "Manifest",
 ]
 
 type DepotKeys = dict[int, str]

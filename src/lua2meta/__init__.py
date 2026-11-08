@@ -12,10 +12,9 @@ from subprocess import CalledProcessError
 from steam.client import SteamClient
 from steam.client.cdn import CDNClient
 
-from lua2meta.logger import logger
-from lua2meta import lua_parser
-from lua2meta import vdf
+from lua2meta import lua_parser, vdf
 from lua2meta.args import args
+from lua2meta.logger import logger
 from lua2meta.network import fetch_manifest, fetch_metadata
 from lua2meta.types import DepotInfos, DepotKeys, DepotManifests, InputContent, Manifest
 from lua2meta.utils import dict_copyorder, dict_intersect
@@ -24,7 +23,7 @@ from lua2meta.utils import dict_copyorder, dict_intersect
 def load_input_content(path: Path) -> InputContent:
     if str(path) == "-":
         return InputContent(sys.stdin.read(), {})
-    if not path.suffix == ".zip":
+    if path.suffix != ".zip":
         return InputContent(path.read_text(), {})
 
     with zipfile.ZipFile(path) as zip_file:
@@ -188,7 +187,7 @@ def main():
             remote_manifest_gids = depot_keys.keys() - manifests.keys()
 
             if args.update:
-                upgradable_manifest_gids = {depot for depot in manifests.keys() if manifests[depot].gid != depot_infos[depot].gid}
+                upgradable_manifest_gids = {depot for depot in manifests if manifests[depot].gid != depot_infos[depot].gid}
                 for depot in upgradable_manifest_gids:
                     logger.info(f"Outdated manifest for depot {depot}")
                 remote_manifest_gids |= upgradable_manifest_gids

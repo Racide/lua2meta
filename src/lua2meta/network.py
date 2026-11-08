@@ -1,8 +1,8 @@
 import errno
 import io
 import os
-from pathlib import Path
 import zipfile
+from pathlib import Path
 
 import requests
 import requests.adapters
@@ -19,7 +19,7 @@ __all__ = ["fetch_manifest"]
 
 
 def initialize_mrc_session():
-    # A respectful strategy for a mysterious endpoint
+    # a respectful strategy for a mysterious endpoint
     retry_strategy = requests.adapters.Retry(
         total=5,  # total retry attempts
         # connect=5,  # retry on connection errors
