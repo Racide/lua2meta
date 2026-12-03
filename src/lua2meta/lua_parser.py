@@ -26,14 +26,11 @@ class CallVisitor(last.ASTVisitor):
         if not (isinstance(node.func, astnodes.Name) and node.func.id == "addappid"):
             return
         match len(node.args):
-            # case 1:
-            #     if not isinstance(node.args[0], astnodes.Number):
-            #         return
-            #     appid: int = int(node.args[0].n)
-            #     if self.appid is not None:
-            #         logger.warning(f"Duplicate appid found in lua file, skipping {appid}")
-            #         return
-            #     self.appid = appid
+            case 1:
+                if not isinstance(node.args[0], astnodes.Number):
+                    return
+                if self.appid is None and self.first_depot is None:
+                    self.appid = int(node.args[0].n)
             case 3:
                 if not isinstance(node.args[0], astnodes.Number):
                     return
@@ -53,7 +50,7 @@ def parse(src: str) -> tuple[int, DepotKeys]:
     call_visitor.visit(tree)
     if call_visitor.appid is None and call_visitor.first_depot is not None:
         call_visitor.appid = call_visitor.first_depot
-        logger.info(f"Guessed appid {call_visitor.appid} from first addappid()")
+        logger.info(f"Guessed appid {call_visitor.appid} from first addappid/3")
 
     if args.appid is not None:
         if call_visitor.appid not in (None, args.appid):
